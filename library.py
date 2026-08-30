@@ -24,7 +24,20 @@ class Library:
         print("---------------------------\n")
 
     def borrow_book(self, title):
-        pass
+        book = None
+        for i in self.books:
+            if i.title == title:
+                book = i
+        if book:
+            if not book.is_borrowed:
+                book.is_borrowed = True
+                print(f"Book {book.title} is Borrowed Successfully!")
+                return True
+            else:
+                print(f"Book {book.title} is already Borrowed")
+                return False
+        print(f"Book {title} is not in the Library")
+        return False
     
 
 if __name__ == "__main__":
@@ -37,3 +50,12 @@ if __name__ == "__main__":
     my_library.add_book(book2)
     
     my_library.list_books()
+
+    # Book not borrowed
+    my_library.borrow_book("To Kill a Mockingbird")
+
+    # Book already borrowed
+    my_library.borrow_book("To Kill a Mockingbird")
+
+    # Book not available
+    my_library.borrow_book("Hello")
